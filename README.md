@@ -70,8 +70,8 @@ The report describes the first version, so some details in it differ from the cu
 1. Clone the repository:
 
 ```bash
-git clone https://github.com/SATVIK-PANDEY-MITB/EcoWatt_Smart_Home_Energy_Optimizer.git
-cd EcoWatt_Smart_Home_Energy_Optimizer
+git clone https://github.com/SATVIK-PANDEY-MITB/ecowatt-energy-optimizer.git
+cd ecowatt-energy-optimizer
 ```
 
 2. Install dependencies:
