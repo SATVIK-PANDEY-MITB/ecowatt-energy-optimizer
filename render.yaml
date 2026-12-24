@@ -22,5 +22,6 @@ services:
         generateValue: true
       - key: EPHEMERAL_STORAGE
         value: "true"
+      # Requests pass three proxies on Render, so visitors are rate limited one by one.
       - key: TRUST_PROXY
-        value: "1"
+        value: "3"
