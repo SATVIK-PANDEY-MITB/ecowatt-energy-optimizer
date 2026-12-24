@@ -26,9 +26,19 @@ EcoWatt works only from the hours you enter. It does not connect to smart meters
 - Installable PWA. The app itself opens offline, but your data needs the server
 - Light and dark themes, on phone, tablet and desktop
 
-| Forecast | Phone |
+| Usage breakdown and tips | Forecast |
 |---|---|
-| ![Forecast page](docs/screenshots/forecast.png) | ![Dashboard on a phone](docs/screenshots/phone.png) |
+| ![Daily usage, usage by appliance, unusual days and tips](docs/screenshots/tips.png) | ![Forecast page with the next 30-day bill](docs/screenshots/forecast.png) |
+
+| Reports | Alerts |
+|---|---|
+| ![Monthly report with PDF and CSV downloads](docs/screenshots/reports.png) | ![Budget, unusual day and high use alerts](docs/screenshots/alerts.png) |
+
+The Reports and Alerts pictures use a lower budget of ₹1,500, so that a budget alert appears.
+
+On a phone:
+
+<img src="docs/screenshots/phone.png" alt="Dashboard on a phone" width="260">
 
 ## Tech Stack
 
