@@ -2,6 +2,8 @@
 
 A web app that tracks home electricity use, estimates the bill and shows where to save. Built with Node.js, Express and SQLite.
 
+Live demo: https://ecowatt-a8zp.onrender.com. It runs on a free plan, so the first visit can take up to a minute and saved data is erased when the server restarts.
+
 ![EcoWatt dashboard with sample data](docs/screenshots/dashboard.png)
 
 The screenshots use the built-in sample data, which is simulated.

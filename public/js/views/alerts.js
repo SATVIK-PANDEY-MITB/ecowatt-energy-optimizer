@@ -63,7 +63,8 @@ export async function render(context) {
   },
   checkbox("Create a digest on a schedule", "enabled", schedule.enabled),
   field("How often", "intervalMinutes", { options: intervals, value: schedule.intervalMinutes }),
-  h("fieldset", {}, h("legend", {}, "Record it in"), Object.entries(CHANNELS).map(([name, label]) => checkbox(label, name, schedule.channels.includes(name)))),
+  h("fieldset", {}, h("legend", {}, "Record it in"), Object.entries(CHANNELS).map(([name, label]) =>
+    checkbox(label, name, schedule.channels.includes(name), name !== "in_app" && !webhook ? "Simulated. Nothing is sent." : null))),
   h("p", { class: "hint" }, schedule.nextRunAt ? `Next digest: ${dateTime(schedule.nextRunAt)}. ` : "", schedule.lastRunAt ? `Last digest: ${dateTime(schedule.lastRunAt)}.` : ""));
 
   const failed = deliveries.some(row => row.status === "failed");

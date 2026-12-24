@@ -171,6 +171,7 @@ test("reports and logs download, and digests run", async ({ page }) => {
   }
 
   await open(page, "alerts");
+  await expect(page.getByText("Simulated. Nothing is sent.", { exact: true })).toHaveCount(2);
   await page.getByLabel("Email webhook").check();
   await page.getByLabel("Create a digest on a schedule").check();
   await page.getByRole("button", { name: "Save schedule" }).click();
