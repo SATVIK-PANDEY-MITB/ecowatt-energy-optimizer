@@ -1,8 +1,8 @@
 flowchart LR
-  U[User in browser] --> UI[Public frontend\nindex.html + script.js]
-  UI -->|REST calls| API[Express app\nserver.js]
+  U[User in browser] --> UI[Public frontend\nindex.html + js modules]
+  UI -->|REST calls| API[Express app\nserver.js + src/]
   API --> MW[Security + middleware\nhelmet, cors, rate limit, auth, logging]
-  MW --> ROUTES[Route handlers\n/register /login /add-appliance /add-usage /calculate /forecast /digest /alerts]
+  MW --> ROUTES[Route handlers\n/register /login /add-appliance /add-usage /calculate /forecast-advanced /digest /alerts]
 
   ROUTES --> DB[(SQLite database.db)]
   ROUTES --> TIPS[tips.json]

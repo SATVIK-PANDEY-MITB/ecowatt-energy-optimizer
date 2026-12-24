@@ -1,9 +1,16 @@
 {
+  "id": "/",
   "name": "EcoWatt Smart Home Energy Optimizer",
   "short_name": "EcoWatt",
+  "description": "Log appliance usage, estimate your electricity bill and see where to save.",
   "start_url": "/",
+  "scope": "/",
   "display": "standalone",
-  "background_color": "#edf3e9",
-  "theme_color": "#1b5e20",
-  "icons": []
+  "background_color": "#edf4ea",
+  "theme_color": "#215c28",
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
 }

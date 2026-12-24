@@ -5,6 +5,7 @@ erDiagram
     text password_hash
     text name
     text role
+    text expires_at
   }
 
   APPLIANCES {
@@ -13,6 +14,7 @@ erDiagram
     int power
     text category
     int user_id
+    int is_sample
   }
 
   USAGE {
@@ -30,12 +32,6 @@ erDiagram
     real rate
   }
 
-  BUDGETS {
-    int id PK
-    text month UK
-    real budget
-  }
-
   USER_BUDGETS {
     int id PK
     int user_id
@@ -50,6 +46,8 @@ erDiagram
     text message
     text created_at
     int acknowledged
+    text dedupe_key
+    int dismissed
   }
 
   REPORT_SNAPSHOTS {
@@ -100,4 +98,3 @@ erDiagram
   USERS ||--|| DIGEST_JOBS : schedules
   USERS ||--o{ NOTIFICATION_DELIVERIES : logs
   USERS ||--o{ USER_BUDGETS : sets
-  BUDGETS ||--o{ USER_BUDGETS : default_month_budget

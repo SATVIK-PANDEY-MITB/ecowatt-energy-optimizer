@@ -1,17 +1,23 @@
-const { defineConfig } = require("@playwright/test");
+const { defineConfig, devices } = require("@playwright/test");
+
+const PORT = 4173;
 
 module.exports = defineConfig({
   testDir: "./test",
   testMatch: "**/*.spec.js",
-  timeout: 90000,
+  timeout: 30000,
+  workers: 4,
+  fullyParallel: true,
   use: {
-    baseURL: "http://localhost:3000",
-    headless: true
+    baseURL: `http://localhost:${PORT}`,
+    screenshot: "only-on-failure"
   },
+  projects: [{ name: "chromium", use: { ...devices["Desktop Chrome"] } }],
+  // Always a fresh server with an in-memory database, never a running one.
   webServer: {
     command: "node server.js",
-    port: 3000,
-    reuseExistingServer: true,
-    timeout: 120000
+    url: `http://localhost:${PORT}/ready`,
+    reuseExistingServer: false,
+    env: { PORT: String(PORT), DATABASE_PATH: ":memory:", LOG_REQUESTS: "false" }
   }
 });

@@ -1,36 +1,45 @@
 {
   "name": "ecowatt",
-  "version": "1.0.0",
-  "description": "",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Smart home energy tracker and optimizer: log appliance usage, estimate slab-based bills, forecast cost and export reports.",
   "main": "server.js",
+  "engines": {
+    "node": ">=20.17.0"
+  },
   "scripts": {
     "start": "node server.js",
-    "dev": "node server.js",
-    "check": "node --check server.js",
-    "test:backend": "node --test test/ecowatt.test.js",
+    "dev": "node --watch server.js",
+    "check": "node --check server.js && node --check src/app.js && node --check public/js/app.js",
+    "test:backend": "node --test \"test/*.test.js\"",
     "test:frontend": "playwright test",
     "test": "npm run test:backend && npm run test:frontend"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
+  "keywords": [
+    "energy",
+    "smart-home",
+    "express",
+    "sqlite",
+    "pwa"
+  ],
+  "author": "SATVIK PANDEY",
   "type": "commonjs",
   "dependencies": {
     "bcryptjs": "^3.0.3",
-    "body-parser": "^2.2.2",
     "cors": "^2.8.6",
-    "dotenv": "^17.4.0",
-    "express": "^5.2.1",
-    "express-rate-limit": "^8.3.2",
-    "helmet": "^8.1.0",
+    "dotenv": "^17.4.2",
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.6",
+    "helmet": "^8.3.1",
     "jsonwebtoken": "^9.0.3",
-    "morgan": "^1.10.1",
-    "pdfkit": "^0.18.0",
+    "morgan": "^1.12.1",
+    "pdfkit": "^0.21.0",
     "sqlite3": "^6.0.1",
-    "supertest": "^7.2.2",
-    "zod": "^4.3.6"
+    "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@playwright/test": "^1.59.1"
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.59.1",
+    "supertest": "^7.3.2"
   }
 }

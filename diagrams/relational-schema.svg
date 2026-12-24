@@ -26,7 +26,7 @@
   <text class="field" x="80" y="233">email UK</text>
   <text class="field" x="80" y="256">password_hash</text>
   <text class="field" x="80" y="279">name</text>
-  <text class="field" x="80" y="302">role</text>
+  <text class="field" x="80" y="302">role / expires_at</text>
 
   <rect class="tbl" x="360" y="140" width="280" height="190"/>
   <rect class="head" x="360" y="140" width="280" height="42"/>
@@ -35,7 +35,7 @@
   <text class="field" x="380" y="233">name</text>
   <text class="field" x="380" y="256">power</text>
   <text class="field" x="380" y="279">category</text>
-  <text class="field" x="380" y="302">user_id</text>
+  <text class="field" x="380" y="302">user_id / is_sample</text>
 
   <rect class="tbl" x="720" y="140" width="260" height="190"/>
   <rect class="head" x="720" y="140" width="260" height="42"/>
@@ -54,13 +54,6 @@
   <text class="field" x="1060" y="256">max_units</text>
   <text class="field" x="1060" y="279">rate</text>
 
-  <rect class="tbl" x="1400" y="140" width="240" height="170"/>
-  <rect class="head" x="1400" y="140" width="240" height="42"/>
-  <text class="name" x="1520" y="167" text-anchor="middle">BUDGETS</text>
-  <text class="field" x="1420" y="210">id PK</text>
-  <text class="field" x="1420" y="233">month UK</text>
-  <text class="field" x="1420" y="256">budget</text>
-
   <rect class="tbl" x="60" y="400" width="280" height="170"/>
   <rect class="head" x="60" y="400" width="280" height="42"/>
   <text class="name" x="200" y="427" text-anchor="middle">USER_BUDGETS</text>
@@ -77,7 +70,7 @@
   <text class="field" x="400" y="516">type</text>
   <text class="field" x="400" y="539">message</text>
   <text class="field" x="400" y="562">created_at</text>
-  <text class="field" x="400" y="585">acknowledged</text>
+  <text class="field" x="400" y="585">acknowledged / dedupe_key / dismissed</text>
 
   <rect class="tbl" x="700" y="400" width="300" height="200"/>
   <rect class="head" x="700" y="400" width="300" height="42"/>
@@ -85,9 +78,9 @@
   <text class="field" x="720" y="470">id PK</text>
   <text class="field" x="720" y="493">user_id</text>
   <text class="field" x="720" y="516">month</text>
-  <text class="field" x="720" y="539">total_units</text>
+  <text class="field" x="720" y="539">total_units / top_appliance</text>
   <text class="field" x="720" y="562">cost</text>
-  <text class="field" x="720" y="585">budget / budget_delta / top_appliance / created_at</text>
+  <text class="field" x="720" y="585">budget / budget_delta / created_at</text>
 
   <rect class="tbl" x="1060" y="400" width="270" height="170"/>
   <rect class="head" x="1060" y="400" width="270" height="42"/>
@@ -116,32 +109,10 @@
   <text class="field" x="200" y="862">message</text>
   <text class="field" x="200" y="885">status / created_at / sent_at / metadata</text>
 
-  <text class="note" x="1240" y="730">Logical relationships used by queries and handlers</text>
-  <text class="note" x="1240" y="752">The app does not declare foreign-key constraints explicitly</text>
+  <text class="note" x="1240" y="730">Every user_id column refers to USERS.id</text>
+  <text class="note" x="1240" y="752">Delete triggers remove related rows; no foreign keys are declared</text>
 
   <path class="rel" d="M 310 220 L 360 220"/>
   <path class="rel" d="M 640 235 L 720 235"/>
-  <path class="rel" d="M 980 240 L 1040 240"/>
-  <path class="rel" d="M 1270 235 L 1400 235"/>
 
-  <path class="rel" d="M 200 570 L 200 700"/>
-  <path class="rel" d="M 515 590 L 515 700"/>
-  <path class="rel" d="M 850 600 L 850 700"/>
-  <path class="rel" d="M 1195 570 L 1195 700"/>
-  <path class="rel" d="M 1505 590 L 1505 700"/>
-
-  <path class="rel" d="M 200 700 L 200 620 L 80 620 L 80 490" opacity="0.0"/>
-  <path class="rel" d="M 515 700 L 515 620 L 280 620 L 280 490" opacity="0.0"/>
-
-  <path class="rel" d="M 200 700 L 200 620" opacity="0.0"/>
-  <path class="rel" d="M 515 700 L 515 620" opacity="0.0"/>
-
-  <path class="rel" d="M 850 340 L 850 400"/>
-  <path class="rel" d="M 200 340 L 200 400"/>
-  <path class="rel" d="M 515 340 L 515 400"/>
-  <path class="rel" d="M 1195 340 L 1195 400"/>
-  <path class="rel" d="M 1505 340 L 1505 400"/>
-
-  <path class="rel" d="M 850 600 L 515 600 L 515 590" opacity="0.0"/>
-  <path class="rel" d="M 500 330 L 500 400" opacity="0"/>
 </svg>

@@ -35,17 +35,17 @@
 
   <rect class="box" x="460" y="205" width="340" height="82"/>
   <text class="boxTitle" x="630" y="236" text-anchor="middle">Client Controller</text>
-  <text class="boxText" x="630" y="258" text-anchor="middle">public/script.js</text>
+  <text class="boxText" x="630" y="258" text-anchor="middle">public/js/ (ES modules)</text>
   <text class="boxText" x="630" y="276" text-anchor="middle">Auth token, API calls, chart rendering</text>
 
   <rect class="box" x="840" y="205" width="260" height="82"/>
   <text class="boxTitle" x="970" y="236" text-anchor="middle">PWA Runtime</text>
   <text class="boxText" x="970" y="258" text-anchor="middle">manifest.json + sw.js</text>
-  <text class="boxText" x="970" y="276" text-anchor="middle">Installability and cache behavior</text>
+  <text class="boxText" x="970" y="276" text-anchor="middle">Installable, app shell opens offline</text>
 
   <rect class="box" x="1140" y="205" width="540" height="82"/>
   <text class="boxTitle" x="1410" y="236" text-anchor="middle">Feature Modules</text>
-  <text class="boxText" x="1410" y="258" text-anchor="middle">Auth, Energy, Forecast, Notifications, Ops, Analytics, History</text>
+  <text class="boxText" x="1410" y="258" text-anchor="middle">Dashboard, Appliances, Usage, Forecast, Reports, Alerts, Settings</text>
   <text class="boxText" x="1410" y="276" text-anchor="middle">Single-page interactions over REST endpoints</text>
 
   <rect class="layer" x="70" y="340" width="1660" height="240"/>
@@ -54,15 +54,15 @@
 
   <rect class="box" x="120" y="405" width="420" height="150"/>
   <text class="boxTitle" x="330" y="434" text-anchor="middle">Express Server</text>
-  <text class="boxText" x="330" y="456" text-anchor="middle">server.js (Node.js)</text>
-  <text class="boxText" x="330" y="476" text-anchor="middle">Route groups: auth, usage, forecast, digest, alerts, reports</text>
+  <text class="boxText" x="330" y="456" text-anchor="middle">server.js + src/ (Node.js)</text>
+  <text class="boxText" x="330" y="476" text-anchor="middle">Routes: account, energy, forecast, reports, alerts, system</text>
   <text class="boxText" x="330" y="496" text-anchor="middle">Versioned path support and static hosting</text>
   <text class="boxText" x="330" y="516" text-anchor="middle">/health, /ready, /metrics/overview operational endpoints</text>
 
   <rect class="box" x="570" y="405" width="360" height="150"/>
   <text class="boxTitle" x="750" y="434" text-anchor="middle">Security and Controls</text>
   <text class="boxText" x="750" y="456" text-anchor="middle">helmet, cors, express-rate-limit, morgan</text>
-  <text class="boxText" x="750" y="476" text-anchor="middle">JWT auth, guest fallback, request ids</text>
+  <text class="boxText" x="750" y="476" text-anchor="middle">JWT auth, private guest sessions, request ids</text>
   <text class="boxText" x="750" y="496" text-anchor="middle">Input validation via zod schemas</text>
 
   <rect class="box" x="960" y="405" width="320" height="150"/>
@@ -85,7 +85,7 @@
 
   <rect class="box" x="120" y="675" width="520" height="150"/>
   <text class="boxTitle" x="380" y="704" text-anchor="middle">SQLite Database (database.db)</text>
-  <text class="boxText" x="380" y="726" text-anchor="middle">users, appliances, usage, tariff, budgets, user_budgets</text>
+  <text class="boxText" x="380" y="726" text-anchor="middle">users, appliances, usage, tariff, user_budgets</text>
   <text class="boxText" x="380" y="746" text-anchor="middle">alerts, report_snapshots, notification_preferences</text>
   <text class="boxText" x="380" y="766" text-anchor="middle">digest_jobs, notification_deliveries</text>
   <text class="boxText" x="380" y="786" text-anchor="middle">User-scoped reads and writes via user_id</text>
@@ -98,9 +98,9 @@
 
   <rect class="box" x="1060" y="675" width="620" height="150"/>
   <text class="boxTitle" x="1370" y="704" text-anchor="middle">Consumers of Persisted Data</text>
-  <text class="boxText" x="1370" y="726" text-anchor="middle">Dashboard cards, trend charts, category analytics, top appliances</text>
-  <text class="boxText" x="1370" y="746" text-anchor="middle">Monthly summary, report history, notification center, ops panel</text>
-  <text class="boxText" x="1370" y="766" text-anchor="middle">Forecast labs and sustainability metrics</text>
+  <text class="boxText" x="1370" y="726" text-anchor="middle">Dashboard, usage charts, category and appliance breakdown</text>
+  <text class="boxText" x="1370" y="746" text-anchor="middle">Monthly reports, saved months, alerts, delivery log</text>
+  <text class="boxText" x="1370" y="766" text-anchor="middle">Forecast tools and CO2 estimate</text>
 
   <path class="arrow" d="M 420 246 L 460 246"/>
   <path class="arrow" d="M 800 246 L 840 246"/>
@@ -120,7 +120,7 @@
 
   <rect class="layer" x="70" y="880" width="1660" height="120"/>
   <text class="h" x="110" y="928">Quality and Delivery</text>
-  <text class="t" x="110" y="955">Automated tests: backend Node test suite + frontend Playwright smoke tests</text>
+  <text class="t" x="110" y="955">Automated tests: backend Node test suite + frontend Playwright tests</text>
   <text class="t" x="110" y="980">Deployment model: single Node service serving API + static frontend from one process</text>
 
   <text class="legend" x="1500" y="975">Solid arrows: primary runtime flow</text>

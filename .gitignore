@@ -19,3 +19,14 @@ yarn-error.log*
 .next/
 out/
 test-results/
+
+# Local databases and secrets
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+.ecowatt-dev-secret
+
+# Test output
+playwright-report/
+blob-report/

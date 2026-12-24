@@ -11,10 +11,10 @@ SVG image files are ready here:
 
 ```mermaid
 flowchart LR
-  U[User in browser] --> UI[Public frontend\nindex.html + script.js]
-  UI -->|REST calls| API[Express app\nserver.js]
+  U[User in browser] --> UI[Public frontend\nindex.html + js modules]
+  UI -->|REST calls| API[Express app\nserver.js + src/]
   API --> MW[Security + middleware\nhelmet, cors, rate limit, auth, logging]
-  MW --> ROUTES[Route handlers\n/register /login /add-appliance /add-usage /calculate /forecast /digest /alerts]
+  MW --> ROUTES[Route handlers\n/register /login /add-appliance /add-usage /calculate /forecast-advanced /digest /alerts]
 
   ROUTES --> DB[(SQLite database.db)]
   ROUTES --> TIPS[tips.json]
@@ -84,7 +84,7 @@ mindmap
       Category analytics
       Usage trend
       Top appliances
-      Report page
+      Report view
       PDF export
       CSV export
       Sustainability metrics
@@ -101,6 +101,7 @@ erDiagram
     text password_hash
     text name
     text role
+    text expires_at
   }
 
   APPLIANCES {
@@ -109,6 +110,7 @@ erDiagram
     int power
     text category
     int user_id
+    int is_sample
   }
 
   USAGE {
@@ -126,12 +128,6 @@ erDiagram
     real rate
   }
 
-  BUDGETS {
-    int id PK
-    text month UK
-    real budget
-  }
-
   USER_BUDGETS {
     int id PK
     int user_id
@@ -146,6 +142,8 @@ erDiagram
     text message
     text created_at
     int acknowledged
+    text dedupe_key
+    int dismissed
   }
 
   REPORT_SNAPSHOTS {
@@ -196,11 +194,10 @@ erDiagram
   USERS ||--|| DIGEST_JOBS : schedules
   USERS ||--o{ NOTIFICATION_DELIVERIES : logs
   USERS ||--o{ USER_BUDGETS : sets
-  BUDGETS ||--o{ USER_BUDGETS : default_month_budget
 ```
 
 ## Notes
 
-- The schema is logical rather than strictly enforced with foreign-key constraints in SQLite.
+- SQLite foreign keys are not declared. Delete triggers remove a user's or appliance's related rows.
 - `user_id` is the main scoping key across the app.
 - `usage.appliance_id` links usage rows to appliance rows for summaries, forecasts, and reports.

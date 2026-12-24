@@ -1,6 +1,12 @@
 [
-  "Turn off lights when not in use",
-  "Use LED bulbs",
-  "Reduce AC usage",
-  "Use energy-efficient appliances"
+  { "text": "Turn off lights when not in use." },
+  { "text": "Switch devices off at the wall. Standby power adds up over a month." },
+  { "text": "Choose energy-efficient models when you replace an appliance." },
+  { "category": "Lighting", "text": "Use LED bulbs. They need far less power for the same light." },
+  { "category": "Cooling", "text": "Reduce AC usage by raising the set temperature and running a fan with it." },
+  { "category": "Kitchen", "text": "Keep the refrigerator away from heat and check that the door seals tightly." },
+  { "category": "Heating", "text": "Heat water just before you need it instead of keeping the heater on." },
+  { "category": "Laundry", "text": "Wash full loads and use the cold setting when you can." },
+  { "category": "Office", "text": "Let computers and monitors sleep when you step away from them." },
+  { "category": "Entertainment", "text": "Lower the screen brightness and switch the TV off when nobody is watching." }
 ]

@@ -2,13 +2,15 @@ const test = require("node:test");
 const assert = require("node:assert");
 const request = require("supertest");
 
-const app = require("../server");
+const { startTestApp } = require("./support/app");
 
-const delay = ms => new Promise(resolve => setTimeout(resolve, ms));
+// These requests use the unversioned paths of the first release, which must keep working.
+let app;
+test.before(async () => {
+  ({ app } = await startTestApp());
+});
 
 test("health and readiness endpoints respond", async () => {
-  await delay(300);
-
   const health = await request(app).get("/health");
   const ready = await request(app).get("/ready");
 
@@ -19,7 +21,6 @@ test("health and readiness endpoints respond", async () => {
 });
 
 test("register, summary, and history flow works", async () => {
-  await delay(300);
   const email = `test-${Date.now()}@example.com`;
 
   const register = await request(app)
@@ -70,7 +71,6 @@ test("register, summary, and history flow works", async () => {
 });
 
 test("search and digest endpoints work", async () => {
-  await delay(300);
   const email = `search-${Date.now()}@example.com`;
 
   const register = await request(app)
@@ -101,7 +101,6 @@ test("search and digest endpoints work", async () => {
 });
 
 test("forecast explanation and PDF export work", async () => {
-  await delay(300);
   const email = `pdf-${Date.now()}@example.com`;
 
   const register = await request(app)
@@ -126,7 +125,6 @@ test("forecast explanation and PDF export work", async () => {
 });
 
 test("digest schedule, delivery center, and advanced forecast work", async () => {
-  await delay(300);
   const email = `forecast-${Date.now()}@example.com`;
 
   const register = await request(app)
@@ -196,7 +194,6 @@ test("digest schedule, delivery center, and advanced forecast work", async () =>
 });
 
 test("bulk production feature batch endpoints work", async () => {
-  await delay(300);
   const email = `batch-${Date.now()}@example.com`;
 
   const register = await request(app)
