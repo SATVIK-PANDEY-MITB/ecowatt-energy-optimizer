@@ -10,6 +10,12 @@ services:
     startCommand: npm start
     healthCheckPath: /ready
     envVars:
+      - key: NODE_VERSION
+        value: "22"
+      # The ready-made SQLite binary needs a newer glibc than Render has, so it is
+      # compiled during the build.
+      - key: npm_config_build_from_source
+        value: "true"
       - key: NODE_ENV
         value: production
       - key: JWT_SECRET
