@@ -183,7 +183,7 @@ On any other host, run `npm ci --omit=dev` and `npm start` with `NODE_ENV=produc
 
 ## License
 
-No license file has been added yet. The Space Grotesk font in `public/fonts` is under the SIL Open Font License.
+This project is available under the [MIT License](LICENSE). The Space Grotesk font in `public/fonts` is under the SIL Open Font License.
 
 ## Author
 
